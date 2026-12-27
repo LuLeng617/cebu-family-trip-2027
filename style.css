@@ -653,3 +653,53 @@ footer{border-top:1px solid #d9ddd2}
 .rp-detail .rp-place{color:var(--ocean-primary)}
 .flight-card:nth-child(3){border-top-color:var(--sea-accent)}
 .flight-card:nth-child(3) .flight-heading b{color:var(--sea-accent)}
+
+/* Mobile-first itinerary scan: direct hotel links and a compact route overview. */
+.skip-link{position:fixed;left:12px;top:8px;z-index:100;background:#103b49;color:#fff;padding:10px 14px;border-radius:8px;transform:translateY(-160%);font-weight:750}
+.skip-link:focus{transform:translateY(0)}
+.stay-overview{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.stay-overview-item{display:grid;gap:3px;min-width:0;padding:14px 16px;border:1px solid var(--ocean-border);border-radius:13px;background:white;color:var(--ocean-primary);text-decoration:none;transition:background .15s,border-color .15s}
+.stay-overview-item:hover{background:var(--ocean-soft);border-color:var(--ocean-primary)}
+.stay-overview-item span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:650}
+.stay-overview-item strong{font-size:18px;line-height:1.35}
+.stay-overview-item small{font-size:13px;color:var(--ocean-text);text-decoration:underline;text-underline-offset:3px}
+.rp-overview{border:1px solid var(--ocean-border);background:white;border-radius:12px;margin:0 0 15px;overflow:hidden}
+.rp-overview summary{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:46px;color:var(--ocean-primary);font-size:15px;font-weight:760;cursor:pointer}
+.rp-overview summary::marker,.rp-overview summary::-webkit-details-marker{display:none}
+.rp-overview summary::before{content:"";width:8px;height:8px;border-bottom:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(-45deg);margin-right:2px}
+.rp-overview[open] summary::before{transform:rotate(45deg)}
+.rp-overview-count{margin-left:auto;font-size:13px;color:var(--muted);font-weight:650}
+.rp-overview-list{list-style:none;margin:0;padding:0 8px 8px;border-top:1px solid var(--line)}
+.rp-overview-list li+li{border-top:1px solid var(--line)}
+.rp-overview-list button{width:100%;display:grid;grid-template-columns:minmax(90px,auto) minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;min-height:44px;padding:8px 9px;border:0;border-radius:8px;color:var(--ink);background:none}
+.rp-overview-list button:hover{background:var(--ocean-soft)}
+.rp-overview-list button[aria-current="step"]{background:var(--ocean-soft);color:var(--ocean-primary);font-weight:750}
+.rp-overview-time{font-size:13px;font-weight:700;color:var(--ocean-text);font-variant-numeric:tabular-nums}
+.rp-overview-title{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.rp-overview-current{visibility:hidden;font-size:12px;color:var(--ocean-primary);font-weight:750}
+.rp-overview-list button[aria-current="step"] .rp-overview-current{visibility:visible}
+.rp-description,.compact-tip p{white-space:pre-line;line-height:1.7}
+.rp-map-controls button{width:44px;height:44px}
+.rp-extra-controls button,.rp-header-actions button,.rp-group{min-height:44px}
+.rp-select{min-height:48px}
+.rp-pin{outline-offset:4px}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #18748a;outline-offset:3px}
+#itinerary,.day-section,.hotels-inline,.rp-overview,.rp-select{scroll-margin-top:88px}
+.rp-day-tab .rp-day-destination{display:block;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .stay-overview{gap:8px;margin-bottom:12px}
+ .stay-overview-item{padding:11px 10px;gap:3px}
+ .stay-overview-item strong{font-size:16px}
+ .stay-overview-item small{font-size:12px}
+ .rp-day-tabs{gap:6px}
+ .rp-day-tab{min-height:72px}
+ .rp-day-tab .rp-day-destination{font-size:12px}
+ .rp-overview summary{padding:10px 11px}
+ .rp-overview-list button{grid-template-columns:minmax(73px,auto) minmax(0,1fr) auto;gap:7px;padding:8px 5px}
+ .rp-overview-time{font-size:12px}
+ .rp-overview-title{font-size:14px}
+ .rp-upcoming{grid-template-columns:auto minmax(0,1fr) auto}
+ .rp-next-name,.rp-next-transport{overflow-wrap:anywhere}
+}
+@media(max-width:360px){.rp-day-tabs{gap:4px}.rp-day-tab .rp-day-destination{font-size:11px}.rp-overview-list button{grid-template-columns:76px minmax(0,1fr)}.rp-overview-current{display:none}.rp-upcoming{grid-template-columns:auto minmax(0,1fr)}.rp-next-action{grid-column:1/-1;grid-row:3;justify-self:start}}
+@media(prefers-reduced-motion:reduce){.stay-overview-item{transition:none}}

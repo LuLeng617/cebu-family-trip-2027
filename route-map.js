@@ -9,7 +9,7 @@ const tripCoordinates={
  cross:[10.293502,123.901962],basilica:[10.294019,123.901472],
  fort:[10.292494,123.905853],kkd:[10.291938,123.903609],
  sirao:[10.414041,123.872130],leah:[10.368894,123.873260],
- house:[10.317739,123.901816],pier:[10.29254,123.90852],
+ house:[10.317739,123.901816],oceanpark:[10.28106,123.8781],sm:[10.281858,123.881622],pier:[10.29254,123.90852],
  port:[9.649044,123.847429],tarsier:[9.702052,123.936748],
  loboc:[9.636443,124.031897],bilar:[9.664238,124.078484],
  hills:[9.798638,124.167453],savoy:[10.30663,124.01564],
@@ -44,6 +44,7 @@ class TripRoutePlayer{
   this.container.innerHTML=`
    <div class="rp-date-picker"><div class="rp-select-label">選擇日期</div><div class="rp-day-tabs" role="group" aria-label="選擇行程日期">${days.map((d,i)=>`<button type="button" class="rp-day-tab ${i===this.dayIndex?"selected":""}" data-local-day="${i}" aria-pressed="${i===this.dayIndex}" aria-label="Day ${i+1}，${d.date}"><strong>Day ${i+1}</strong><span>${d.date.split("（")[0]}</span><span class="rp-day-destination">${d.short}</span></button>`).join("")}</div></div>
    ${this.groups.length>1?`<div class="rp-groups" aria-label="選擇路線">${this.groups.map((g,i)=>`<button type="button" class="rp-group ${i===0?"selected":""}" data-group="${i}" aria-pressed="${i===0}">${g.label}</button>`).join("")}</div>`:""}
+   <details class="rp-overview"><summary><span>查看全日行程</span><span class="rp-overview-count"></span></summary><ol class="rp-overview-list"></ol></details>
    <div class="rp-selection"><label class="rp-select-label" for="${this.id}-jump">選擇行程 <span>站次｜時間｜行程</span></label><div class="rp-select-wrap"><select class="rp-select" id="${this.id}-jump"></select></div></div>
    <div class="rp-active rp-stop-heading" aria-live="polite"><time class="rp-time"></time><h4 class="rp-title"></h4></div>
    <div class="rp-layout">
@@ -68,9 +69,9 @@ class TripRoutePlayer{
    </div>
    <div class="rp-extras" hidden></div>
    <div class="rp-upcoming"><small>下一站</small><strong class="rp-next-name"></strong><span class="rp-next-transport"></span><div class="rp-next-action"></div></div>
-   <p class="rp-disclaimer">地圖為行程模擬，非即時定位；虛線為站點連線，時間為規劃估算。${this.dayIndex===0?"夜市位置待確認。":""}</p>`;
+   <p class="rp-disclaimer">地圖僅供行程示意，不是即時定位。虛線非實際道路，交通時間為估算。${this.dayIndex===0?"夜市位置待確認。":""}</p>`;
   const q=s=>this.container.querySelector(s);
-  this.mapEl=q(".rp-map");this.tilesEl=q(".rp-tiles");this.canvas=q(".rp-path");this.pinsEl=q(".rp-pins");this.traveler=q(".rp-traveler");this.mapState=q(".rp-map-state");this.scale=q(".rp-scale");this.counter=q(".rp-counter");this.title=q(".rp-title");this.time=q(".rp-time");this.place=q(".rp-place");this.nextName=q(".rp-next-name");this.nextTransport=q(".rp-next-transport");this.progress=q(".rp-progress");this.prevBtn=q(".rp-prev");this.nextBtn=q(".rp-next");this.playBtn=q(".rp-play");this.resetBtn=q(".rp-reset");this.select=q(".rp-select");this.desc=q(".rp-description");this.links=q(".rp-current-links");this.photo=q(".rp-stop-photo");this.nextAction=q(".rp-next-action");this.extras=q(".rp-extras");this.renderedRow=-1;
+  this.mapEl=q(".rp-map");this.tilesEl=q(".rp-tiles");this.canvas=q(".rp-path");this.pinsEl=q(".rp-pins");this.traveler=q(".rp-traveler");this.mapState=q(".rp-map-state");this.scale=q(".rp-scale");this.counter=q(".rp-counter");this.title=q(".rp-title");this.time=q(".rp-time");this.place=q(".rp-place");this.nextName=q(".rp-next-name");this.nextTransport=q(".rp-next-transport");this.progress=q(".rp-progress");this.prevBtn=q(".rp-prev");this.nextBtn=q(".rp-next");this.playBtn=q(".rp-play");this.resetBtn=q(".rp-reset");this.select=q(".rp-select");this.overview=q(".rp-overview");this.overviewList=q(".rp-overview-list");this.overviewCount=q(".rp-overview-count");this.desc=q(".rp-description");this.links=q(".rp-current-links");this.photo=q(".rp-stop-photo");this.nextAction=q(".rp-next-action");this.extras=q(".rp-extras");this.renderedRow=-1;
  }
  bind(){
   this.prevBtn.addEventListener("click",()=>{this.stopPlayback();this.go(this.step-1)});
@@ -78,6 +79,8 @@ class TripRoutePlayer{
   this.resetBtn.addEventListener("click",()=>{this.stopPlayback();this.go(0,false)});
   this.playBtn.addEventListener("click",()=>{if(this.playing)this.stopPlayback();else this.startPlayback()});
   this.select.addEventListener("change",()=>{this.stopPlayback();this.go(Number(this.select.value))});
+  this.overviewList.addEventListener("click",e=>{const b=e.target.closest("button[data-overview-step]");if(!b)return;this.stopPlayback();this.go(Number(b.dataset.overviewStep),false);this.overview.open=false;this.select.focus({preventScroll:true});this.select.scrollIntoView({block:"center",behavior:rmReduced()?"auto":"smooth"});});
+  this.container.addEventListener("focusin",e=>{if(this.playing&&e.target!==this.playBtn)this.stopPlayback();});
   this.container.querySelectorAll("[data-group]").forEach(b=>b.addEventListener("click",()=>this.switchGroup(Number(b.dataset.group))));
   this.container.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{this.viewMode=b.dataset.view;this.fitCurrentView()}));
   this.container.querySelectorAll("[data-zoom]").forEach(b=>b.addEventListener("click",()=>{this.zoom=rmClamp(this.zoom+Number(b.dataset.zoom),3,18);this.viewMode="manual";this.paint();this.updateViewButtons()}));
@@ -97,7 +100,7 @@ class TripRoutePlayer{
   const r=this.current;const rows=this.rows;const rowIndex=this.rowIndices[this.step];
   this.counter.textContent=`${this.step+1} / ${this.total}`;this.time.textContent=r.time;this.title.textContent=r.title;this.place.textContent=places[r.place][0];
   this.nextName.textContent=this.next?places[this.next.place][0]:"已抵達最後一站";
-  this.nextTransport.textContent=this.next?(r.leg?`${r.leg.mode} · ${r.leg.time}`:"同一地點 · 辦理下一項安排"):"當日這條路線已完成";
+  this.nextTransport.textContent=this.next?(r.leg?`${r.leg.mode} · ${r.leg.time}`:"同一地點 · 下一項安排"):"今日行程完成";
   if(this.renderedRow!==rowIndex){
    this.renderedRow=rowIndex;this.desc.textContent=r.desc;
    this.links.innerHTML=ext(linkMap(r.place),"Google Maps","map-link")+r.links.map(x=>ext(x[0],x[1])).join("");
@@ -108,7 +111,12 @@ class TripRoutePlayer{
   }
   this.progress.setAttribute("aria-valuemax",String(this.total));this.progress.setAttribute("aria-valuenow",String(this.step+1));this.progress.firstElementChild.style.width=`${(this.step+1)/this.total*100}%`;
   this.prevBtn.disabled=this.step===0||this.moving;this.nextBtn.disabled=this.step===this.total-1||this.moving;
-  if(rebuild||this.select.options.length!==this.total)this.select.innerHTML=rows.map((item,i)=>`<option value="${i}">${i+1}｜${item.time}｜${item.title}</option>`).join("");
+  if(rebuild||this.select.options.length!==this.total){
+   this.select.innerHTML=rows.map((item,i)=>`<option value="${i}">${i+1}｜${item.time}｜${item.title}</option>`).join("");
+   this.overviewCount.textContent=`${this.total} 站`;
+   this.overviewList.innerHTML=rows.map((item,i)=>`<li><button type="button" data-overview-step="${i}"><span class="rp-overview-time">${item.time}</span><span class="rp-overview-title">${item.title}</span><span class="rp-overview-current">目前</span></button></li>`).join("");
+  }
+  this.overviewList.querySelectorAll("button").forEach((b,i)=>{if(i===this.step)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
   this.select.value=String(this.step);this.updateViewButtons();
  }
  updateViewButtons(){this.container.querySelectorAll("[data-view]").forEach(b=>{const active=b.dataset.view===this.viewMode;b.classList.toggle("selected",active);b.setAttribute("aria-pressed",String(active))});}

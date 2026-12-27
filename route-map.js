@@ -59,7 +59,6 @@ class TripRoutePlayer{
      </div>
      <div class="rp-map-legend"><span><i class="rp-dot current"></i>目前站點</span><span><i class="rp-dot next"></i>下一站</span><span><i class="rp-line"></i>路線示意</span></div>
      <div class="rp-control-area"><div class="rp-step-controls"><button class="rp-prev" type="button">上一步</button><button class="rp-next" type="button">下一步</button></div><div class="rp-progress-row"><div class="rp-progress" role="progressbar" aria-label="目前行程進度" aria-valuemin="1"><div></div></div><span class="rp-counter"></span></div><div class="rp-extra-controls"><button class="rp-play" type="button" aria-pressed="false">▶ 播放</button><button class="rp-reset" type="button">回起點</button></div></div>
-     <div class="rp-upcoming"><small>下一站</small><strong class="rp-next-name"></strong><span class="rp-next-transport"></span><div class="rp-next-action"></div></div>
     </div>
     <div class="rp-detail">
       <p class="rp-place"></p><p class="rp-description"></p>
@@ -68,6 +67,7 @@ class TripRoutePlayer{
     </div>
    </div>
    <div class="rp-extras" hidden></div>
+   <div class="rp-upcoming"><small>下一站</small><strong class="rp-next-name"></strong><span class="rp-next-transport"></span><div class="rp-next-action"></div></div>
    <p class="rp-disclaimer">地圖為行程模擬，非即時定位；虛線為站點連線，時間為規劃估算。${this.dayIndex===0?"夜市位置待確認。":""}</p>`;
   const q=s=>this.container.querySelector(s);
   this.mapEl=q(".rp-map");this.tilesEl=q(".rp-tiles");this.canvas=q(".rp-path");this.pinsEl=q(".rp-pins");this.traveler=q(".rp-traveler");this.mapState=q(".rp-map-state");this.scale=q(".rp-scale");this.counter=q(".rp-counter");this.title=q(".rp-title");this.time=q(".rp-time");this.place=q(".rp-place");this.nextName=q(".rp-next-name");this.nextTransport=q(".rp-next-transport");this.progress=q(".rp-progress");this.prevBtn=q(".rp-prev");this.nextBtn=q(".rp-next");this.playBtn=q(".rp-play");this.resetBtn=q(".rp-reset");this.select=q(".rp-select");this.desc=q(".rp-description");this.links=q(".rp-current-links");this.photo=q(".rp-stop-photo");this.nextAction=q(".rp-next-action");this.extras=q(".rp-extras");this.renderedRow=-1;

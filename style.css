@@ -599,3 +599,22 @@ footer{border-top:1px solid #d9ddd2}
  .rp-detail:has(.rp-stop-photo:not([hidden])) .rp-place,.rp-detail:has(.rp-stop-photo:not([hidden])) .rp-description,.rp-detail:has(.rp-stop-photo:not([hidden])) .rp-current-links{grid-column:1}
  .rp-detail:has(.rp-stop-photo:not([hidden])) .rp-stop-photo{grid-column:2;grid-row:1/4;margin:0}
 }
+
+/* Current stop details take priority; next stop is a compact, quiet preview. */
+.rp-upcoming{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:center;gap:2px 9px;width:fit-content;max-width:100%;
+ margin:12px 0 0;padding:9px 12px;
+ border:1px solid #dce3df;border-radius:9px;
+ background:#f6f8f6;color:#425e63;line-height:1.45;
+}
+.rp-upcoming small{grid-column:1;grid-row:1;font-size:13px;font-weight:650;color:#586e72}
+.rp-next-name{grid-column:2;grid-row:1;font-size:14px;font-weight:750;color:#264751}
+.rp-next-transport{grid-column:1/3;grid-row:2;font-size:13px;color:#586e72}
+.rp-next-action{grid-column:3;grid-row:1/3;align-self:center}
+.rp-route-link{min-height:36px;padding:2px 0;margin:0 0 0 4px;color:#375e6a;font-size:13px;font-weight:700;white-space:nowrap}
+@media(max-width:420px){
+ .rp-upcoming{padding:8px 10px;gap:2px 7px}
+ .rp-next-action{grid-column:3;grid-row:1/3}
+ .rp-route-link{min-height:44px}
+}

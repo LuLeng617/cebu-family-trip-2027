@@ -45,7 +45,7 @@ class TripRoutePlayer{
    <div class="rp-date-picker"><div class="rp-select-label">選擇日期</div><div class="rp-day-tabs" role="group" aria-label="選擇行程日期">${days.map((d,i)=>`<button type="button" class="rp-day-tab ${i===this.dayIndex?"selected":""}" data-local-day="${i}" aria-pressed="${i===this.dayIndex}" aria-label="Day ${i+1}，${d.date}"><strong>Day ${i+1}</strong><span>${d.date.split("（")[0]}</span><span class="rp-day-destination">${d.short}</span></button>`).join("")}</div></div>
    ${this.groups.length>1?`<div class="rp-groups" aria-label="選擇路線">${this.groups.map((g,i)=>`<button type="button" class="rp-group ${i===0?"selected":""}" data-group="${i}" aria-pressed="${i===0}">${g.label}</button>`).join("")}</div>`:""}
    <details class="rp-overview"><summary><span>查看全日行程</span><span class="rp-overview-count"></span></summary><ol class="rp-overview-list"></ol></details>
-   <div class="rp-selection"><label class="rp-select-label" for="${this.id}-jump">選擇行程 <span>站次｜時間｜行程</span></label><div class="rp-select-wrap"><select class="rp-select" id="${this.id}-jump"></select></div></div>
+   <div class="rp-selection"><label class="rp-select-label" for="${this.id}-jump">選擇行程 <span>站次｜時間｜行程</span></label><div class="rp-select-wrap"><select class="rp-select" id="${this.id}-jump" autocomplete="off"></select></div></div>
    <div class="rp-active rp-stop-heading" aria-live="polite"><time class="rp-time"></time><h4 class="rp-title"></h4></div>
    <div class="rp-layout">
     <div class="rp-map-column">
@@ -252,3 +252,6 @@ document.addEventListener("click",e=>{
 window.addEventListener("hashchange",()=>{if(handleTripAnchor(location.hash)){requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"start"}));}});
 if(handleTripAnchor(location.hash))requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({block:"start"}));
 else showTripDay(0);
+
+// Browser history may restore native select values after script initialization.
+window.addEventListener("pageshow",()=>{requestAnimationFrame(()=>{for(const player of routePlayers)player.select.value=String(player.step);});});

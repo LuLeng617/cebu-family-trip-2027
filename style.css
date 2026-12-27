@@ -618,3 +618,38 @@ footer{border-top:1px solid #d9ddd2}
  .rp-next-action{grid-column:3;grid-row:1/3}
  .rp-route-link{min-height:44px}
 }
+
+/* Shared ocean palette: reserve warm accents for time, warnings and map cues. */
+:root{
+ --ocean-primary:#15546a;
+ --ocean-hover:#103b49;
+ --ocean-soft:#eaf4f5;
+ --ocean-border:#bcd7dc;
+ --ocean-text:#285e6b;
+ --sea-accent:#087668;
+ --warm-accent:#b85a32;
+}
+#day1,#day2,#day3,#day4,#day5{
+ --day-color:var(--ocean-primary);--day-bg:var(--ocean-soft);
+}
+.rp-day-tab[data-local-day]{
+ --tab-color:var(--ocean-primary);--tab-bg:var(--ocean-soft);--tab-border:var(--ocean-border);
+}
+.rp-day-tab:not(.selected) span{color:var(--ocean-text)}
+.rp-day-tab:not(.selected):hover{background:#d9ecef;border-color:var(--ocean-primary)}
+.rp-day-tab.selected{background:var(--ocean-primary);border-color:var(--ocean-primary);color:#fff}
+.rp-day-tab.selected span{color:#fff}
+.rp-day-tab:focus-visible,.rp-select:focus-visible{outline-color:var(--ocean-primary)}
+.rp-groups{background:var(--ocean-soft)}
+.rp-group{color:var(--ocean-text)}
+.rp-group.selected{background:#fff;color:var(--ocean-primary)}
+.rp-step-controls .rp-prev:not(:disabled){color:var(--ocean-primary);border-color:var(--ocean-border);background:#fff}
+.rp-step-controls .rp-prev:hover:not(:disabled){background:var(--ocean-soft)}
+.rp-step-controls .rp-next:not(:disabled){background:var(--ocean-primary);border-color:var(--ocean-primary);color:#fff}
+.rp-step-controls .rp-next:hover:not(:disabled){background:var(--ocean-hover);border-color:var(--ocean-hover)}
+.rp-progress>div{background:var(--ocean-primary)}
+.rp-current-links .map-link{background:var(--ocean-primary);border-color:var(--ocean-primary);color:#fff}
+.rp-current-links .map-link:hover{background:var(--ocean-hover);border-color:var(--ocean-hover)}
+.rp-detail .rp-place{color:var(--ocean-primary)}
+.flight-card:nth-child(3){border-top-color:var(--sea-accent)}
+.flight-card:nth-child(3) .flight-heading b{color:var(--sea-accent)}
